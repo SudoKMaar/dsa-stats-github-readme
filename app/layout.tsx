@@ -100,7 +100,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
         <ThemeProvider
           attribute="class"
@@ -109,7 +109,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <BlindContextProvider>
-            <div className="flex flex-col flex-1 w-full h-screen mx-auto md:flex-row max-w-screen-2xl">
+            <div className="flex flex-col flex-1 w-full h-screen mx-auto md:flex-row max-w-(--breakpoint-2xl)">
               <SidebarLayout />
               <div className="flex flex-1">
                 <BackgroundBeamsWithCollision>

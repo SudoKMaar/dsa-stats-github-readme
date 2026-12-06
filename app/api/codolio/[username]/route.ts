@@ -14,7 +14,10 @@ type CodolioStats = {
 
 type ThemeName = keyof typeof themes;
 
-export async function GET(request: Request, context: { params: Params }) {
+export async function GET(
+  request: Request,
+  context: { params: Promise<Params> }
+) {
   const url = new URL(request.url);
   const themeName = (url.searchParams.get("theme") || "default") as ThemeName;
   const predefinedTheme = themes[themeName];
@@ -29,7 +32,7 @@ export async function GET(request: Request, context: { params: Params }) {
     text: url.searchParams.get("text") || predefinedTheme.text,
   };
 
-  const username = context.params.username;
+  const username = (await context.params).username;
 
   try {
     const codolioStats = await scrapeCodolio({ username });

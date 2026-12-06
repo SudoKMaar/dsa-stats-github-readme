@@ -11,7 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardDescription, CardHeader } from "@/components/ui/card";
 import {
   Form,
   FormControl,
@@ -23,22 +23,20 @@ import {
 
 const contactFormSchema = z.object({
   name: z
-    .string({ required_error: "Your Name is required" })
+    .string({ error: "Your Name is required" })
     .min(2, {
       message: "Name must be at least 2 characters",
     })
     .max(50, {
       message: "ame cannot be more than 50 characters",
     }),
-  email: z
-    .string({ required_error: "Email is required" })
-    .email({ message: "Please enter a valid email address" }),
+  email: z.email({ error: "Please enter a valid email address" }),
   subject: z
-    .string({ required_error: "Subject is required" })
+    .string({ error: "Subject is required" })
     .min(2, { message: "Subject must be at least 2 characters" })
     .max(100, { message: "Subject cannot be more than 100 characters" }),
   description: z
-    .string({ required_error: "Description is required" })
+    .string({ error: "Description is required" })
     .min(10, { message: "Description must be at least 10 characters" })
     .max(500, { message: "Description cannot be more than 500 characters" }),
 });
@@ -107,8 +105,8 @@ export const ContactForm = () => {
   return (
     <>
       <CardHeader className="text-center">
-        <h2>
-          <CardTitle className="text-4xl">Contact Us</CardTitle>
+        <h2 className="text-4xl font-semibold leading-none tracking-tight">
+          Contact Us
         </h2>
         <CardDescription className="text-lg xl:text-xl">
           We value your feedback and inquiries. Please share your thoughts about

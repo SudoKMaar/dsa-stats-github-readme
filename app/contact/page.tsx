@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="container items-center justify-center mx-auto mt-4 shadow rounded-2xl mb-4 pb-4">
+    <main className="container items-center justify-center mx-auto mt-4 shadow-sm rounded-2xl mb-4 pb-4">
       <ContactForm />
     </main>
   );

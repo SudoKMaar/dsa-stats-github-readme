@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { Sidebar, SidebarBody, SidebarLink } from "@/components/ui/sidebar";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Contact, MessageSquareWarning, StoreIcon, Users2 } from "lucide-react";
@@ -15,28 +15,28 @@ export function SidebarLayout() {
       label: "Home",
       href: "/",
       icon: (
-        <StoreIcon className="flex-shrink-0 w-6 h-6 text-neutral-700 dark:text-neutral-200" />
+        <StoreIcon className="shrink-0 w-6 h-6 text-neutral-700 dark:text-neutral-200" />
       ),
     },
     {
       label: "About Us",
       href: "/about",
       icon: (
-        <Users2 className="flex-shrink-0 w-6 h-6 text-neutral-700 dark:text-neutral-200" />
+        <Users2 className="shrink-0 w-6 h-6 text-neutral-700 dark:text-neutral-200" />
       ),
     },
     {
       label: "Usage",
       href: "/usage",
       icon: (
-        <MessageSquareWarning className="flex-shrink-0 w-6 h-6 text-neutral-700 dark:text-neutral-200" />
+        <MessageSquareWarning className="shrink-0 w-6 h-6 text-neutral-700 dark:text-neutral-200" />
       ),
     },
     {
       label: "Contact",
       href: "/contact",
       icon: (
-        <Contact className="flex-shrink-0 w-6 h-6 text-neutral-700 dark:text-neutral-200" />
+        <Contact className="shrink-0 w-6 h-6 text-neutral-700 dark:text-neutral-200" />
       ),
     },
   ];

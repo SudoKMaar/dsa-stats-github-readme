@@ -169,7 +169,7 @@ export default function DisplayCard() {
     <div className="mt-8 w-full sm:container mx-auto">
       {/* Render result data */}
       {/* <pre>{JSON.stringify(resultData, null, 2)}</pre> */}
-      <div className="max-w-screen-lg rounded-lg bg-card text-card-foreground">
+      <div className="max-w-(--breakpoint-lg) rounded-lg bg-card text-card-foreground">
         <div className="space-y-1.5 pt-4">
           <div className="text-2xl font-semibold leading-none tracking-tight text-center">
             Customize your DSA Card

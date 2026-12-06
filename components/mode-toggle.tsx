@@ -23,7 +23,7 @@ export function ModeToggle() {
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
           >
             <SunIcon className="w-6 h-6 rotate-90 scale-0 transition-transform ease-in-out duration-500 dark:rotate-0 dark:scale-100" />
-            <MoonIcon className="absolute w-6 h-6 rotate-0 scale-1000 transition-transform ease-in-out duration-500 dark:-rotate-90 dark:scale-0" />
+            <MoonIcon className="absolute w-6 h-6 rotate-0 scale-100 transition-transform ease-in-out duration-500 dark:-rotate-90 dark:scale-0" />
             <span className="sr-only">Switch Theme</span>
           </Button>
         </TooltipTrigger>
