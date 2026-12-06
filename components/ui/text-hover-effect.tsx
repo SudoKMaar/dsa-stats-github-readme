@@ -1,5 +1,5 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion, useMotionValueEvent, useSpring } from "motion/react";
 import React, { useRef, useEffect, useState } from "react";
 
 export const TextHoverEffect = ({
@@ -11,21 +11,27 @@ export const TextHoverEffect = ({
   automatic?: boolean;
 }) => {
   const svgRef = useRef<SVGSVGElement>(null);
+  const maskRef = useRef<SVGRadialGradientElement>(null);
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
   const [hovered, setHovered] = useState(false);
-  const [maskPosition, setMaskPosition] = useState({ cx: "50%", cy: "50%" });
+  // motion 15 writes cx/cy as CSS, which a gradient ignores, so the spring
+  // values are set as attributes here.
+  const maskCx = useSpring(50, { stiffness: 300, damping: 50 });
+  const maskCy = useSpring(50, { stiffness: 300, damping: 50 });
+  useMotionValueEvent(maskCx, "change", (v) =>
+    maskRef.current?.setAttribute("cx", `${v}%`)
+  );
+  useMotionValueEvent(maskCy, "change", (v) =>
+    maskRef.current?.setAttribute("cy", `${v}%`)
+  );
 
   useEffect(() => {
     if (svgRef.current && cursor.x !== null && cursor.y !== null) {
       const svgRect = svgRef.current.getBoundingClientRect();
-      const cxPercentage = ((cursor.x - svgRect.left) / svgRect.width) * 100;
-      const cyPercentage = ((cursor.y - svgRect.top) / svgRect.height) * 100;
-      setMaskPosition({
-        cx: `${cxPercentage}%`,
-        cy: `${cyPercentage}%`,
-      });
+      maskCx.set(((cursor.x - svgRect.left) / svgRect.width) * 100);
+      maskCy.set(((cursor.y - svgRect.top) / svgRect.height) * 100);
     }
-  }, [cursor]);
+  }, [cursor, maskCx, maskCy]);
 
   return (
     <svg
@@ -49,33 +55,24 @@ export const TextHoverEffect = ({
         >
           {hovered && (
             <>
-              <stop offset="0%" stopColor={"var(--yellow-500)"} />
-              <stop offset="25%" stopColor={"var(--red-500)"} />
-              <stop offset="50%" stopColor={"var(--blue-500)"} />
-              <stop offset="75%" stopColor={"var(--cyan-500)"} />
-              <stop offset="100%" stopColor={"var(--violet-500)"} />
+              <stop offset="0%" stopColor={"var(--color-yellow-500)"} />
+              <stop offset="25%" stopColor={"var(--color-red-500)"} />
+              <stop offset="50%" stopColor={"var(--color-blue-500)"} />
+              <stop offset="75%" stopColor={"var(--color-cyan-500)"} />
+              <stop offset="100%" stopColor={"var(--color-violet-500)"} />
             </>
           )}
         </linearGradient>
 
-        <motion.radialGradient
+        <radialGradient
           id="revealMask"
+          ref={maskRef}
           gradientUnits="userSpaceOnUse"
           r="20%"
-          animate={maskPosition}
-          // transition={{ duration: duration ?? 0, ease: "easeOut" }}
-
-          // example for a smoother animation below
-
-          transition={{
-            type: "spring",
-            stiffness: 300,
-            damping: 50,
-          }}
         >
           <stop offset="0%" stopColor="white" />
           <stop offset="100%" stopColor="black" />
-        </motion.radialGradient>
+        </radialGradient>
         <mask id="textMask">
           <rect
             x="0"

@@ -17,7 +17,7 @@ Project Link: [DSAStats.vercel.app](https://dsastats.vercel.app/)
 
 ### Prerequisites
 
-- Node.js
+- Node.js 26.x
 - npm or yarn
 
 ### Installation

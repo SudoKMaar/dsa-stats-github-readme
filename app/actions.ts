@@ -12,13 +12,26 @@ export async function scrapeCodolio(values: z.infer<typeof CodolioFormSchema>) {
   console.log("username:", username);
 
   try {
+    // The pack must match the installed @sparticuz/chromium-min major (158) and
+    // the architecture the function runs on.
+    const arch = process.arch === "arm64" ? "arm64" : "x64";
     const browser = await puppeteer.launch({
-      args: [...chromium.args, "--no-sandbox", "--disable-setuid-sandbox"],
-      defaultViewport: chromium.defaultViewport,
+      args: await puppeteer.defaultArgs({
+        args: chromium.args,
+        headless: "shell",
+      }),
+      defaultViewport: {
+        deviceScaleFactor: 1,
+        hasTouch: false,
+        height: 1080,
+        isLandscape: true,
+        isMobile: false,
+        width: 1920,
+      },
       executablePath: await chromium.executablePath(
-        `https://github.com/Sparticuz/chromium/releases/download/v127.0.0/chromium-v127.0.0-pack.tar`
+        `https://github.com/Sparticuz/chromium/releases/download/v158.0.0/chromium-v158.0.0-pack.${arch}.tar`
       ),
-      headless: chromium.headless,
+      headless: "shell",
     });
     const page = await browser.newPage();
     await page.goto(`https://codolio.com/profile/${username}`, {

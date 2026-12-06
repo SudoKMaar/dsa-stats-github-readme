@@ -36,9 +36,9 @@ export default function Footer() {
               </Link>
             </p>
             <p className="text-sm">
-              <p className="w-fit flex-nowrap whitespace-nowrap">
+              <span className="block w-fit flex-nowrap whitespace-nowrap">
                 All rights reserved | Powered by
-              </p>
+              </span>
               <Link
                 className="relative w-full overflow-y-hidden hover:underline hover:underline-offset-2 "
                 target="_blank"

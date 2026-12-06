@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import type { Variants } from "framer-motion";
+import { motion } from "motion/react";
+import type { Variants } from "motion/react";
 
 export const MotionDiv = motion.div;
 export const MotionSection = motion.section;

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="container items-center justify-center mx-auto mt-4 shadow rounded-2xl mb-4 pb-4">
+    <main className="container items-center justify-center mx-auto mt-4 shadow-sm rounded-2xl mb-4 pb-4">
       <div className="my-4 flex-col flex lg:grid lg:grid-cols-12 sm:mx-4 lg:mx-0">
         <div className="text-muted-foreground col-span-4">
           <h1 className="mb-8 lg:pl-8 tracking-tighter text-6xl">

@@ -8,7 +8,7 @@ import { GithubActionMarkdownCode } from "@/lib/github-action-markdown-code";
 
 export default function Home() {
   return (
-    <main className="container items-center justify-center mx-auto mt-4 shadow rounded-2xl mb-4 pb-4">
+    <main className="container items-center justify-center mx-auto mt-4 shadow-sm rounded-2xl mb-4 pb-4">
       <div className="text-center transition-all ease-in group">
         <AnimatedShinyText className="inline-flex items-center justify-center px-4 py-1 transition ease-out hover:text-neutral-600 hover:duration-300 over:dark:text-neutral-400">
           <span>✨ Showcase your DSA Skills on your GitHub</span>

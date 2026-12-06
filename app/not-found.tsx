@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import Lens from "@/components/lens";
 import NerdAlert from "@/components/nerd-alert";
 import { Button } from "@/components/ui/button";
@@ -33,17 +33,17 @@ export default function NotFound() {
       </Lens>
       <div className="col-span-full row-span-full flex flex-col h-full">
         <section className="text-small grow grid">
-          <section className="col-span-full row-span-full text-[16rem] sm:text-[24rem] md:text-[32rem] lg:text-[34rem] xl:text-[38rem] leading-[0] flex items-center justify-center overflow-hidden">
+          <section className="col-span-full row-span-full text-[16rem] sm:text-[24rem] md:text-[32rem] lg:text-[34rem] xl:text-[38rem] leading-0 flex items-center justify-center overflow-hidden">
             <p className="font-black text-muted-background dark:text-[rgba(24,24,24,1)]">
               404
             </p>
           </section>
           <article className="mx-2 col-span-full row-span-full flex items-center justify-center text-muted-foreground">
-            <span className="flex flex-col gap-[2.75rem]">
+            <span className="flex flex-col gap-11">
               <div className="text-center">
                 <motion.h1
                   variants={headlineVariants}
-                  className="text-[4rem] text-[rgba(156,156,156,1)] leading-[1.5]"
+                  className="text-[4rem] text-[rgba(156,156,156,1)] leading-normal"
                 >
                   You Got Lost!
                 </motion.h1>
