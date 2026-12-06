@@ -2,23 +2,25 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/about",
   title: "About",
   description:
-    "Discover DSA Tracker, the ultimate tool for showcasing your Data Structures and Algorithms skills on GitHub. Highlight your achievements, contest participation, and problem-solving stats with customizable themes. Join the community and let your coding skills shine!",
-};
+    "What DSA Tracker is and who made it: a free, open-source stats card that shows your Codolio coding totals on your GitHub profile README.",
+});
 
 export default function AboutPage() {
   return (
     <main className="container items-center justify-center mx-auto mt-4 shadow-sm rounded-2xl mb-4 pb-4">
       <div className="my-4 flex-col flex lg:grid lg:grid-cols-12 sm:mx-4 lg:mx-0">
         <div className="text-muted-foreground col-span-4">
-          <h1 className="mb-8 lg:pl-8 tracking-tighter text-6xl">
+          <h1 className="mb-8 lg:pl-8 tracking-tighter text-4xl sm:text-5xl xl:text-6xl">
             Welcome to <span className="text-brand">DSA Tracker</span>
           </h1>
         </div>
-        <div className="col-start-6 col-span-5 text-2xl leading-[130%] text-muted-foreground font-medium space-y-7">
+        <div className="lg:col-start-5 lg:col-span-8 xl:col-start-6 xl:col-span-5 text-lg sm:text-xl xl:text-2xl leading-[130%] text-muted-foreground font-medium space-y-7">
           <p className="space-y-4 flex flex-col">
             <span>
               DSA Tracker is your ultimate companion for showcasing your Data
@@ -86,11 +88,11 @@ export default function AboutPage() {
                 alt="Profile Headshot of Abhishek KMaar Kumar"
               />
             </div>
-            <div className="text-balck dark:text-white text-base xl:text-xl 2xl:text-2xl font-medium flex flex-col">
+            <div className="text-black dark:text-white text-base xl:text-xl 2xl:text-2xl font-medium flex flex-col">
               <p className="leading-tight">Abhishek Kumar</p>
               <span className="">
                 <Link
-                  className="leading-tight text-muted-foreground font-normal cursor-pointer hover:underline"
+                  className="inline-block py-3 -my-3 leading-tight text-muted-foreground font-normal cursor-pointer hover:underline"
                   target="_blank"
                   rel="noopener noreferrer"
                   href="https://kmaar.vercel.app/"

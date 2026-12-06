@@ -10,8 +10,10 @@ const Lens = ({ children }: IProps) => {
   return (
     <motion.section
       className={cn(
-        "col-span-full row-span-full flex items-center justify-center w-full h-full z-50 lens",
-        { visible: isBlind }
+        // The section spans the whole page above the content, so it must not
+        // take clicks itself: only the alert inside it does, while it is shown.
+        "col-span-full row-span-full flex items-center justify-center w-full h-full z-50 lens pointer-events-none",
+        { "visible *:pointer-events-auto": isBlind }
       )}
     >
       {children}

@@ -17,7 +17,7 @@ export function ModeToggle() {
       <Tooltip delayDuration={100}>
         <TooltipTrigger asChild>
           <Button
-            className="w-8 h-8 rounded-full bg-background"
+            className="size-11 md:size-8 rounded-full bg-background"
             variant="outline"
             size="icon"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}

@@ -105,10 +105,10 @@ export const ContactForm = () => {
   return (
     <>
       <CardHeader className="text-center">
-        <h2 className="text-4xl font-semibold leading-none tracking-tight">
+        <h1 className="text-4xl font-semibold leading-none tracking-tight">
           Contact Us
-        </h2>
-        <CardDescription className="text-lg xl:text-xl">
+        </h1>
+        <CardDescription className="text-base sm:text-lg xl:text-xl">
           We value your feedback and inquiries. Please share your thoughts about
           our website, services, or any other aspect you&apos;d like to
           highlight. Your input helps us improve and serve you better.
@@ -119,7 +119,7 @@ export const ContactForm = () => {
           onSubmit={form.handleSubmit(onSubmit)}
           className={cn("grid items-start gap-y-2 ")}
         >
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <FormField
               control={form.control}
               name="name"
@@ -203,7 +203,7 @@ export const ContactForm = () => {
             )}
           />
 
-          <Button disabled={submitting} className="" type="submit">
+          <Button disabled={submitting} className="h-11" type="submit">
             <div className="flex flex-row items-center justify-center text-lg text-center align-middle">
               {submitting ? "Sending" : "Send"}
               <Send className="w-4 h-4 ml-2" />

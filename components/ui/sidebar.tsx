@@ -2,7 +2,7 @@
 import Link, { LinkProps } from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { HamburgerMenuIcon, Cross1Icon } from "@radix-ui/react-icons";
-import React, { useState, createContext, useContext } from "react";
+import React, { useState, createContext, useContext, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 interface Links {
@@ -111,23 +111,56 @@ export const MobileSidebar = ({
   ...props
 }: React.ComponentProps<"div">) => {
   const { open, setOpen } = useSidebar();
+  const openButton = useRef<HTMLButtonElement>(null);
+  // Closing with the close button or Escape hands focus back to the button
+  // that opened the menu.
+  const close = () => {
+    setOpen(false);
+    openButton.current?.focus();
+  };
+  // The menu covers the whole page: Escape closes it and Tab stays inside it.
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Escape") return close();
+    if (e.key !== "Tab") return;
+    const items =
+      e.currentTarget.querySelectorAll<HTMLElement>("a[href], button");
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
   return (
     <>
       <div
         className={cn(
-          "h-10 px-4 py-4 flex flex-row md:hidden items-center justify-between bg-orange-50 dark:bg-neutral-800 w-full"
+          "h-14 px-2 flex flex-row md:hidden items-center justify-between bg-orange-50 dark:bg-neutral-800 w-full"
         )}
         {...props}
       >
         <div className="z-20 flex justify-end w-full">
-          <HamburgerMenuIcon
-            className="text-brand"
-            onClick={() => setOpen(!open)}
-          />
+          <button
+            ref={openButton}
+            type="button"
+            aria-label="Open menu"
+            aria-expanded={open}
+            className="flex items-center justify-center rounded-md size-11 text-brand"
+            onClick={() => setOpen(true)}
+          >
+            <HamburgerMenuIcon className="size-5" />
+          </button>
         </div>
         <AnimatePresence>
           {open && (
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu"
+              onKeyDown={onKeyDown}
               initial={{ x: "-100%", opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: "-100%", opacity: 0 }}
@@ -136,16 +169,25 @@ export const MobileSidebar = ({
                 ease: "easeInOut",
               }}
               className={cn(
-                "fixed h-full w-full inset-0 bg-orange-50 dark:bg-neutral-900 p-10 z-100 flex flex-col justify-between",
+                "fixed h-full w-full inset-0 bg-orange-50 dark:bg-neutral-900 p-6 sm:p-10 z-100 flex flex-col justify-between",
                 className
               )}
+              // Following a page link closes the drawer; the theme toggle
+              // (href="#") leaves it open.
+              onClick={(e) => {
+                if ((e.target as HTMLElement).closest("a[href^='/']"))
+                  setOpen(false);
+              }}
             >
-              <div
-                className="absolute z-50 right-10 top-10 text-brand"
-                onClick={() => setOpen(!open)}
+              <button
+                type="button"
+                aria-label="Close menu"
+                autoFocus
+                className="absolute z-50 flex items-center justify-center rounded-md right-4 top-6 size-11 text-brand sm:right-8 sm:top-10"
+                onClick={close}
               >
-                <Cross1Icon />
-              </div>
+                <Cross1Icon className="size-5" />
+              </button>
               {children}
             </motion.div>
           )}
@@ -169,7 +211,7 @@ export const SidebarLink = ({
     <Link
       href={link.href}
       className={cn(
-        "flex items-center justify-start gap-2 group/sidebar py-2 pl-2",
+        "flex items-center justify-start gap-2 group/sidebar py-2.5 pl-2 md:py-2",
         className
       )}
       {...props}

@@ -1,11 +1,13 @@
 import { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/contact",
   title: "Contact",
   description:
-    "Get in touch with the DSA Tracker team for support, feedback, or inquiries. We’re here to help you showcase your Data Structures and Algorithms skills effectively on your GitHub profile. Contact us today!",
-};
+    "Send a question, a bug report or feedback about DSA Tracker to its maintainer through the contact form.",
+});
 
 export default function ContactPage() {
   return (
