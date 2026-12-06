@@ -9,20 +9,24 @@ on:
     branches:
       - main
   schedule: # execute every 24 hours
-      - cron: "0 0 * * *"
+    - cron: "27 0 * * *" # off the hour: GitHub can delay or drop runs scheduled at :00
 
 jobs:
   update-dsa-stats-card:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Fetch Stats and Save SVG
         run: |
           # Fetch the latest stats card as an SVG
-          curl -o dsa-stats.svg https://dsastats.vercel.app/api/codolio/{your codolio username}
-          
+          # -f fails the step on an HTTP error, --retry covers a slow first response
+          curl -f --retry 3 --max-time 120 -o dsa-stats.svg \\
+            https://dsastats.vercel.app/api/codolio/{your codolio username}
+          # Stop here if the response is not a card, so a broken file is never committed
+          grep -q "<svg" dsa-stats.svg
+
       - name: Force Commit changes
         run: |
           git config --global user.name 'github-actions[bot]'
