@@ -191,8 +191,8 @@ export default function UsagePage() {
               <strong>Check for Updates:</strong>
               <p className="text-base font-normal ml-0">
                 The workflow will now run daily based on the schedule specified
-                in the &apos;cron&apos; expression (`0 0 * * *` for daily at
-                midnight UTC). You can check the status and logs of each
+                in the &apos;cron&apos; expression (`27 0 * * *` for daily at
+                00:27 UTC). You can check the status and logs of each
                 workflow run in the &quot;Actions&quot; tab to ensure everything
                 is working correctly.
               </p>
