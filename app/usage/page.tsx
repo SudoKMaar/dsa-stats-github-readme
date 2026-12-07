@@ -78,7 +78,7 @@ export default function UsagePage() {
       title: "Step 1",
       content: (
         <div>
-          <p className="text-neutral-800 dark:text-neutral-200 text-xs md:text-sm font-normal mb-8">
+          <p className="text-neutral-800 dark:text-neutral-200 text-sm font-normal mb-8">
             <span className="font-bold text-xl">Type Your Username</span>
             <br />
             Enter your Codolio username in the input area to generate an SVG
@@ -93,7 +93,7 @@ export default function UsagePage() {
       title: "Step 2",
       content: (
         <div>
-          <p className="text-neutral-800 dark:text-neutral-200 text-xs md:text-sm font-normal mb-8">
+          <p className="text-neutral-800 dark:text-neutral-200 text-sm font-normal mb-8">
             <span className="font-bold text-xl">Set Up GitHub Actions</span>
             <br />
             Follow these steps to set up GitHub Actions to automate the update
@@ -135,14 +135,14 @@ export default function UsagePage() {
                   name="dsaStats"
                   extension="yml"
                 /> */}
-              <div className="flex justify-between items-center px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-2xl">
-                <span className="text-xl font-medium text-gray-600 dark:text-gray-300">
+              <div className="flex justify-between items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-2xl">
+                <span className="min-w-0 text-base sm:text-xl font-medium text-gray-600 dark:text-gray-300">
                   GitHub Action YAML File
                 </span>
-                <div className="flex space-x-2">
+                <div className="flex shrink-0 space-x-2">
                   <Button
                     onClick={handleCopy}
-                    className="p-2 rounded-md transition-colors"
+                    className="size-11 p-0 sm:size-10 rounded-md transition-colors"
                     aria-label="Copy code to clipboard"
                   >
                     {copied ? (
@@ -153,7 +153,7 @@ export default function UsagePage() {
                   </Button>
                   <Button
                     onClick={handleDownload}
-                    className="p-2 rounded-md transition-colors"
+                    className="size-11 p-0 sm:size-10 rounded-md transition-colors"
                     aria-label="Download code as file"
                   >
                     {download ? (
@@ -205,7 +205,7 @@ export default function UsagePage() {
       title: "Step 3",
       content: (
         <div>
-          <p className="text-neutral-800 dark:text-neutral-200 text-xs md:text-sm font-normal mb-8">
+          <p className="text-neutral-800 dark:text-neutral-200 text-sm font-normal mb-8">
             <span className="font-bold text-xl">Choose Your Version</span>
             <br />
             You can choose between two versions of the DSA Stats card: a fixed
@@ -227,6 +227,7 @@ export default function UsagePage() {
                   <Button
                     onClick={onCopyDynamicStatsLink}
                     size="icon"
+                    className="shrink-0 size-11 sm:size-10"
                     aria-label="Copy fixed size link to clipboard"
                   >
                     {copied1 ? (
@@ -250,6 +251,7 @@ export default function UsagePage() {
                   <Button
                     onClick={onCopyStaticStatsLink}
                     size="icon"
+                    className="shrink-0 size-11 sm:size-10"
                     aria-label="Copy cariable size link to clipboard"
                   >
                     {copied2 ? (

@@ -43,7 +43,7 @@ export default function NotFound() {
               <div className="text-center">
                 <motion.h1
                   variants={headlineVariants}
-                  className="text-[4rem] text-[rgba(156,156,156,1)] leading-normal"
+                  className="text-4xl sm:text-[4rem] text-[rgba(156,156,156,1)] leading-normal"
                 >
                   You Got Lost!
                 </motion.h1>

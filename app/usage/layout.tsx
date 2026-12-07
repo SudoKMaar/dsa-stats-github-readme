@@ -1,10 +1,12 @@
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Usage",
+export const metadata: Metadata = pageMetadata({
+  path: "/usage",
+  title: "Usage Guide: Add DSA Stats to Your GitHub README",
   description:
-    "Learn how to use DSA Tracker to showcase your Data Structures and Algorithms skills on your GitHub profile. Follow our step-by-step guide to set up GitHub Actions for automated updates and customize your stats card with ease.",
-};
+    "Step-by-step guide to adding the DSA Tracker stats card to your GitHub profile README and refreshing it with a GitHub Actions workflow.",
+});
 
 export default function UsageLayout({
   children,

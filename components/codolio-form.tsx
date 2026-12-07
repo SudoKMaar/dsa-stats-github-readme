@@ -95,7 +95,7 @@ export default function CodolioForm() {
           <Button
             disabled={isSubmitting}
             type="submit"
-            className="w-full text-black"
+            className="w-full h-11 text-black"
           >
             {isSubmitting ? "Fetching" : "Fetch"}
           </Button>

@@ -171,9 +171,9 @@ export default function DisplayCard() {
       {/* <pre>{JSON.stringify(resultData, null, 2)}</pre> */}
       <div className="max-w-(--breakpoint-lg) rounded-lg bg-card text-card-foreground">
         <div className="space-y-1.5 pt-4">
-          <div className="text-2xl font-semibold leading-none tracking-tight text-center">
+          <h2 className="px-6 text-xl sm:text-2xl font-semibold leading-none tracking-tight text-center">
             Customize your DSA Card
-          </div>
+          </h2>
           <div className="p-0 overflow-hidden">
             <div className="px-6 py-2">
               <Label className="uppercase text-xs font-bold text-brand">
@@ -188,6 +188,7 @@ export default function DisplayCard() {
                 <Button
                   onClick={onCopydsaCardLink}
                   size="icon"
+                  className="shrink-0 size-11 sm:size-10"
                   aria-label="Copy dsa card link to clipboard"
                 >
                   {copied ? (
@@ -200,7 +201,7 @@ export default function DisplayCard() {
             </div>
           </div>
         </div>
-        <div className="ml-6 mr-6 md:mr-20 xl:mr-[120px] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
+        <div className="px-6 grid grid-cols-1 gap-x-12 md:grid-cols-2 xl:grid-cols-3">
           <div className="col-span-1">
             <Label>Select Theme:</Label>
             <Select onValueChange={handleThemeSelect}>
@@ -228,7 +229,7 @@ export default function DisplayCard() {
             </Select>
           </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
+        <div className="px-6 grid grid-cols-2 items-end gap-x-4 md:gap-x-12 xl:grid-cols-3">
           {[
             "primary",
             "secondary",
@@ -237,7 +238,7 @@ export default function DisplayCard() {
             "quinary",
             "text",
           ].map((color) => (
-            <div key={color} className="mx-6">
+            <div key={color}>
               <Label>
                 {color.charAt(0).toUpperCase() + color.slice(1)} Color:
               </Label>
@@ -253,7 +254,7 @@ export default function DisplayCard() {
         <div className="w-full items-center justify-center mx-auto mt-2 px-0 sm:px-4">
           <div className="w-full flex justify-center items-center pb-2 object-contain">
             <div
-              style={{ maxWidth: "100%" }}
+              className="max-w-full [&>svg]:h-auto [&>svg]:max-w-full"
               dangerouslySetInnerHTML={{ __html: svgContent }}
             />
           </div>
@@ -274,6 +275,7 @@ export default function DisplayCard() {
                 <Button
                   onClick={onCopyDynamicStatsLink}
                   size="icon"
+                  className="shrink-0 size-11 sm:size-10"
                   aria-label="Copy dynamic Stats Link to clipboard"
                 >
                   {copied1 ? (
@@ -297,6 +299,7 @@ export default function DisplayCard() {
                 <Button
                   onClick={onCopyStaticStatsLink}
                   size="icon"
+                  className="shrink-0 size-11 sm:size-10"
                   aria-label="Copy Static Stats link to clipboard"
                 >
                   {copied2 ? (
@@ -320,6 +323,7 @@ export default function DisplayCard() {
                 <Button
                   onClick={onCopyURLStatsLink}
                   size="icon"
+                  className="shrink-0 size-11 sm:size-10"
                   aria-label="Copy URL Stats Link to clipboard"
                 >
                   {copied3 ? (

@@ -57,14 +57,14 @@ export default function CodeDisplay({
 
   return (
     <div className="relative rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
-      <div className="flex justify-between items-center px-4 py-2 bg-gray-100 dark:bg-gray-800">
-        <span className="text-xl font-medium text-gray-600 dark:text-gray-300">
+      <div className="flex justify-between items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800">
+        <span className="min-w-0 text-base sm:text-xl font-medium text-gray-600 dark:text-gray-300">
           {fileName}
         </span>
-        <div className="flex space-x-2">
+        <div className="flex shrink-0 space-x-2">
           <Button
             onClick={handleCopy}
-            className="p-2 rounded-md transition-colors"
+            className="size-11 p-0 sm:size-10 rounded-md transition-colors"
             aria-label="Copy code to clipboard"
           >
             {copied ? (
@@ -75,7 +75,7 @@ export default function CodeDisplay({
           </Button>
           <Button
             onClick={handleDownload}
-            className="p-2 rounded-md transition-colors"
+            className="size-11 p-0 sm:size-10 rounded-md transition-colors"
             aria-label="Download code as file"
           >
             {download ? (
@@ -86,7 +86,7 @@ export default function CodeDisplay({
           </Button>
         </div>
       </div>
-      <pre className="p-4 m-0 overflow-auto bg-gray-100/50 dark:bg-gray-800/50">
+      <pre className="p-4 m-0 overflow-auto text-xs sm:text-sm md:text-base bg-gray-100/50 dark:bg-gray-800/50">
         <code className={`language-${language}`}>{code}</code>
       </pre>
     </div>

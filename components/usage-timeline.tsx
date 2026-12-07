@@ -33,9 +33,9 @@ export const UsageTimeline = ({ data }: { data: TimelineEntry[] }) => {
   const opacityTransform = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
 
   return (
-    <div className="w-full md:px-10" ref={containerRef}>
+    <div className="w-full lg:px-10" ref={containerRef}>
       <div className="max-w-7xl mx-auto py-4 px-4 md:px-8 lg:px-10">
-        <h1 className="text-3xl md:text-6xl mb-4 text-black dark:text-white max-w-5xl">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4 text-black dark:text-white max-w-5xl">
           <span className="text-brand">DSA Tracker </span> Usage Guide
         </h1>
         <p className="text-neutral-700 dark:text-neutral-300 text-sm md:text-base max-w-4xl">
@@ -48,19 +48,19 @@ export const UsageTimeline = ({ data }: { data: TimelineEntry[] }) => {
         {data.map((item, index) => (
           <div
             key={index}
-            className="flex justify-start pt-2 md:pt-10 md:gap-10"
+            className="flex justify-start pt-2 md:pt-10 lg:gap-10"
           >
-            <div className="sticky flex flex-col md:flex-row z-40 items-center top-40 self-start max-w-xs lg:max-w-sm md:w-full">
+            <div className="sticky flex flex-col lg:flex-row z-40 items-center top-40 self-start max-w-xs lg:max-w-sm lg:w-full">
               <div className="h-10 absolute left-3 md:left-3 w-10 rounded-full bg-orange-50 dark:bg-neutral-800 flex items-center justify-center">
                 <div className="h-4 w-4 rounded-full bg-brand border border-neutral-300 dark:border-neutral-700 p-2" />
               </div>
-              <h3 className="hidden md:block text-xl md:pl-20 md:text-5xl font-bold text-neutral-500 dark:text-neutral-500 ">
+              <h3 className="hidden lg:block text-xl lg:pl-20 lg:text-5xl font-bold text-neutral-500 dark:text-neutral-500 ">
                 {item.title}
               </h3>
             </div>
 
-            <div className="relative pl-20 pr-4 md:pl-4 w-full">
-              <h3 className="md:hidden block text-2xl mb-4 text-left font-bold text-neutral-500 dark:text-neutral-500">
+            <div className="relative pl-16 pr-2 sm:pl-20 sm:pr-4 lg:pl-4 w-full min-w-0">
+              <h3 className="lg:hidden block text-2xl mb-4 text-left font-bold text-neutral-500 dark:text-neutral-500">
                 {item.title}
               </h3>
               {item.content}{" "}

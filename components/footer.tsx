@@ -36,7 +36,7 @@ export default function Footer() {
               </Link>
             </p>
             <p className="text-sm">
-              <span className="block w-fit flex-nowrap whitespace-nowrap">
+              <span className="block mx-auto w-fit flex-nowrap whitespace-nowrap">
                 All rights reserved | Powered by
               </span>
               <Link
@@ -64,13 +64,13 @@ export default function Footer() {
           <div className="flex space-x-4">
             <Link
               href="/privacy-policy"
-              className="text-sm text-black hover:text-brand dark:text-white dark:hover:text-brand hover:underline hover:underline-offset-2"
+              className="py-3 text-sm text-black hover:text-brand dark:text-white dark:hover:text-brand hover:underline hover:underline-offset-2"
             >
               Privacy Policy
             </Link>
             <Link
               href="https://github.com/SudoKMaar/dsa-stats-github-readme"
-              className="text-sm text-black hover:text-brand dark:text-white dark:hover:text-brand hover:underline hover:underline-offset-2"
+              className="py-3 text-sm text-black hover:text-brand dark:text-white dark:hover:text-brand hover:underline hover:underline-offset-2"
             >
               Contribute on GitHub
             </Link>

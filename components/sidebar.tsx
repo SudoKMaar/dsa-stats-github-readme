@@ -47,11 +47,11 @@ export function SidebarLayout() {
         <SidebarBody className="justify-between gap-10">
           <div className="flex flex-col flex-1 overflow-x-hidden overflow-y-auto">
             {open ? <Logo /> : <LogoIcon />}
-            <div className="flex flex-col gap-2 mt-8">
+            <nav aria-label="Main" className="flex flex-col gap-2 mt-8">
               {links.map((link, idx) => (
                 <SidebarLink key={idx} link={link} />
               ))}
-            </div>
+            </nav>
           </div>
           <div>
             <SidebarLink
