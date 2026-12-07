@@ -112,14 +112,14 @@ export default function DisplayCard() {
         }text=%23${theme.text.substring(1)}`
       : "";
 
-  const dsaCardLink = `${process.env.NEXT_PUBLIC_URL}/api/codolio/${resultData.username}${themeParam}${primaryParam}${secondaryParam}${tertiaryParam}${quaternaryParam}${quinaryParam}${textParam}`;
+  const dsaCardLink = `${process.env.NEXT_PUBLIC_URL}/api/codolio/${encodeURIComponent(resultData.username)}${themeParam}${primaryParam}${secondaryParam}${tertiaryParam}${quaternaryParam}${quinaryParam}${textParam}`;
 
   const onCopydsaCardLink = () => {
     navigator.clipboard.writeText(dsaCardLink);
     setCopied(true);
     toast({
       title: "Link Copied to Clipboard",
-      duration: 1000,
+      duration: 2000,
     });
     setTimeout(() => {
       setCopied(false);
@@ -132,7 +132,7 @@ export default function DisplayCard() {
     setCopied1(true);
     toast({
       title: "Link Copied to Clipboard",
-      duration: 1000,
+      duration: 2000,
     });
     setTimeout(() => {
       setCopied1(false);
@@ -145,7 +145,7 @@ export default function DisplayCard() {
     setCopied2(true);
     toast({
       title: "Link Copied to Clipboard",
-      duration: 1000,
+      duration: 2000,
     });
     setTimeout(() => {
       setCopied2(false);
@@ -158,7 +158,7 @@ export default function DisplayCard() {
     setCopied3(true);
     toast({
       title: "Link Copied to Clipboard",
-      duration: 1000,
+      duration: 2000,
     });
     setTimeout(() => {
       setCopied3(false);

@@ -27,12 +27,6 @@ export const CodolioFormSchema = z.object({
 
 type CodolioFormSchemaType = z.infer<typeof CodolioFormSchema>;
 
-interface CodolioStats {
-  totalQuestions: number;
-  totalContests: number;
-  awards: number;
-  username: string;
-}
 export default function CodolioForm() {
   const [isSubmitting, startTransition] = useTransition();
   const { setResultData } = useStore();
@@ -46,16 +40,18 @@ export default function CodolioForm() {
 
   const onSubmit = async (values: z.infer<typeof CodolioFormSchema>) => {
     startTransition(async () => {
-      const data = await scrapeCodolio(values);
-      if (!data) {
+      // The call itself can fail (offline, server error): say so as well.
+      const data = await scrapeCodolio(values).catch(() => ({
+        error: "Could not reach the server. Please try again.",
+      }));
+      if ("error" in data) {
         toast({
           variant: "destructive",
           title: "Uh oh! Something went wrong.",
-          duration: 1000,
+          description: data.error,
         });
-      } else if (data) {
-        setResultData(data as CodolioStats);
-        // console.log("Fetched data for:", values.username);
+      } else {
+        setResultData(data);
       }
     });
   };

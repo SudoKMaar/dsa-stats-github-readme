@@ -7,6 +7,7 @@ import { Send } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { cn } from "@/lib/utils";
+import { contactFormSchema } from "@/lib/contact-schema";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -20,26 +21,6 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-
-const contactFormSchema = z.object({
-  name: z
-    .string({ error: "Your Name is required" })
-    .min(2, {
-      message: "Name must be at least 2 characters",
-    })
-    .max(50, {
-      message: "ame cannot be more than 50 characters",
-    }),
-  email: z.email({ error: "Please enter a valid email address" }),
-  subject: z
-    .string({ error: "Subject is required" })
-    .min(2, { message: "Subject must be at least 2 characters" })
-    .max(100, { message: "Subject cannot be more than 100 characters" }),
-  description: z
-    .string({ error: "Description is required" })
-    .min(10, { message: "Description must be at least 10 characters" })
-    .max(500, { message: "Description cannot be more than 500 characters" }),
-});
 
 export const ContactForm = () => {
   const [submitting, setSubmitting] = useState<boolean>(false);
@@ -60,7 +41,7 @@ export const ContactForm = () => {
     const { name, email, subject, description } = values;
     try {
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_URL}/api/contact`,
+        "/api/contact",
         {
           name: name,
           email: email,
@@ -72,14 +53,13 @@ export const ContactForm = () => {
       if (response.status === 200) {
         toast({
           title: "Message Sent",
-          duration: 1000,
+          duration: 2000,
         });
         form.reset();
       } else {
         toast({
           variant: "destructive",
           title: "An error occurred",
-          duration: 1000,
         });
       }
     } catch (error) {
@@ -88,13 +68,11 @@ export const ContactForm = () => {
           variant: "destructive",
           title: "An error occurred",
           description: `${error.message}`,
-          duration: 1000,
         });
       } else {
         toast({
           variant: "destructive",
           title: "An error occurred",
-          duration: 1000,
         });
       }
     } finally {
@@ -135,6 +113,7 @@ export const ContactForm = () => {
                       {...field}
                     />
                   </FormControl>
+                  <FormMessage />
                 </FormItem>
               )}
             />

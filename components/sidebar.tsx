@@ -53,14 +53,8 @@ export function SidebarLayout() {
               ))}
             </nav>
           </div>
-          <div>
-            <SidebarLink
-              link={{
-                label: "",
-                href: "#",
-                icon: <ModeToggle />,
-              }}
-            />
+          <div className="flex items-center py-2.5 pl-2 md:py-2">
+            <ModeToggle />
           </div>
         </SidebarBody>
       </Sidebar>
