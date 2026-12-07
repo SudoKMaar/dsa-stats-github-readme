@@ -54,11 +54,9 @@ export default function NotFound() {
               </div>
               <div className="flex flex-col items-center gap-[.5rem]">
                 <span className="text-xs">Be on your way now.</span>
-                <Link href="/">
-                  <Button variant="default" className="px-24 rounded-xl">
-                    Get Found
-                  </Button>
-                </Link>
+                <Button asChild variant="default" className="px-24 rounded-xl">
+                  <Link href="/">Get Found</Link>
+                </Button>
                 <Button
                   onClick={handleNerd}
                   variant="outline"

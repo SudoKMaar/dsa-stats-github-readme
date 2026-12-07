@@ -28,7 +28,7 @@ export default function CodeDisplay({
     setCopied(true);
     toast({
       title: "Code Copied to Clipboard",
-      duration: 1000,
+      duration: 2000,
     });
     setTimeout(() => {
       setCopied(false);
@@ -48,7 +48,7 @@ export default function CodeDisplay({
     setDownload(true);
     toast({
       title: "Added to Download",
-      duration: 1000,
+      duration: 2000,
     });
     setTimeout(() => {
       setDownload(false);

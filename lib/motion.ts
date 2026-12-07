@@ -12,10 +12,11 @@ export const navVariants: Variants = {
 };
 
 export const nerdAlertVariants: Variants = {
-  isBlind: { opacity: 1, transition: { duration: 0.7 } },
+  isBlind: { opacity: 1, visibility: "visible", transition: { duration: 0.7 } },
   isNotBlind: {
     opacity: 0,
     scale: 1.1,
+    visibility: "hidden",
     transition: { duration: 0.05 },
   },
 };

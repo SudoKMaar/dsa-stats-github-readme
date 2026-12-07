@@ -22,20 +22,20 @@ export default function UsagePage() {
     setCopied1(true);
     toast({
       title: "Link Copied to Clipboard",
-      duration: 1000,
+      duration: 2000,
     });
     setTimeout(() => {
       setCopied1(false);
     }, 1000);
   };
 
-  const variableStatsLink = `<img align="center" alt="DSA Stats" width="22px" src="https://github.com/githubusername/githubusername/blob/dsaStats/dsa-stats.svg" />[<img src="https://github.com/githubusername/githubusername/blob/dsaStats/dsa-stats.svg" width="47%">](https://www.dsastats.vercel.app)`;
+  const variableStatsLink = `<img align="center" alt="DSA Stats" width="22px" src="https://github.com/githubusername/githubusername/blob/dsaStats/dsa-stats.svg" />[<img src="https://github.com/githubusername/githubusername/blob/dsaStats/dsa-stats.svg" width="47%">](https://dsastats.vercel.app)`;
   const onCopyStaticStatsLink = () => {
     navigator.clipboard.writeText(variableStatsLink);
     setCopied2(true);
     toast({
       title: "Link Copied to Clipboard",
-      duration: 1000,
+      duration: 2000,
     });
     setTimeout(() => {
       setCopied2(false);
@@ -55,7 +55,7 @@ export default function UsagePage() {
     setDownload(true);
     toast({
       title: "Added to Download",
-      duration: 1000,
+      duration: 2000,
     });
     setTimeout(() => {
       setDownload(false);
@@ -66,7 +66,7 @@ export default function UsagePage() {
     setCopied(true);
     toast({
       title: "Code Copied to Clipboard",
-      duration: 1000,
+      duration: 2000,
     });
     setTimeout(() => {
       setCopied(false);
@@ -252,7 +252,7 @@ export default function UsagePage() {
                     onClick={onCopyStaticStatsLink}
                     size="icon"
                     className="shrink-0 size-11 sm:size-10"
-                    aria-label="Copy cariable size link to clipboard"
+                    aria-label="Copy variable size link to clipboard"
                   >
                     {copied2 ? (
                       <Check className="w-4 h-4" />

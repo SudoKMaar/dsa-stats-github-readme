@@ -11,6 +11,9 @@ type CodolioStats = {
   awards: number;
 };
 
+// Why there is no card, with the HTTP status the card URL answers with.
+type CodolioFailure = { error: string; status: number };
+
 // codolio.com counts contests on these platforms only.
 const CONTEST_PLATFORMS = [
   "leetcode",
@@ -21,6 +24,15 @@ const CONTEST_PLATFORMS = [
   "codestudio",
   "hackerearth",
 ];
+
+// The counts are written into the card as they are. Anything but a whole
+// number means the response changed shape, so the page is read instead.
+const count = (value: unknown) => {
+  if (value == null) return 0;
+  if (typeof value !== "number" || !Number.isSafeInteger(value) || value < 0)
+    throw new Error("Codolio API returned a count that is not a whole number");
+  return value;
+};
 
 // The endpoint and sums the codolio.com profile page itself uses. Resolves to
 // undefined when Codolio says the user does not exist, and throws on any other
@@ -45,12 +57,12 @@ async function fetchFromApi(
   let awards = 0;
   for (const p of platforms) {
     const contests = p.contestActivityStats;
-    totalQuestions += p.totalQuestionStats?.totalQuestionCounts ?? 0;
+    totalQuestions += count(p.totalQuestionStats?.totalQuestionCounts);
     if (CONTEST_PLATFORMS.includes(p.platform))
-      totalContests += contests?.contestActivityList?.length ?? 0;
+      totalContests += count(contests?.contestActivityList?.length);
     if (p.platform === "codechef")
-      totalContests += contests?.dsaContestActivityList?.length ?? 0;
-    awards += p.badgeStats?.badgeList?.length ?? 0;
+      totalContests += count(contests?.dsaContestActivityList?.length);
+    awards += count(p.badgeStats?.badgeList?.length);
   }
   return { username, totalQuestions, totalContests, awards };
 }
@@ -117,15 +129,22 @@ async function scrapeProfilePage(username: string): Promise<CodolioStats> {
   }
 }
 
-export async function scrapeCodolio(values: z.infer<typeof CodolioFormSchema>) {
-  const username = values.username;
-  if (!username) {
-    return { error: "Enter username!" };
+export async function scrapeCodolio(
+  values: z.infer<typeof CodolioFormSchema>
+): Promise<CodolioStats | CodolioFailure> {
+  const username = values?.username;
+  if (typeof username !== "string" || !username.trim()) {
+    return { error: "Enter username!", status: 400 };
   }
   console.log("username:", username);
 
   try {
-    return await fetchFromApi(username);
+    return (
+      (await fetchFromApi(username)) ?? {
+        error: `No Codolio profile found for "${username}". Check the spelling and that the profile is public.`,
+        status: 404,
+      }
+    );
   } catch (error: any) {
     console.log("Codolio API failed, reading the profile page instead:", error);
   }
@@ -134,4 +153,8 @@ export async function scrapeCodolio(values: z.infer<typeof CodolioFormSchema>) {
   } catch (error: any) {
     console.log(error);
   }
+  return {
+    error: "Could not read Codolio right now. Please try again in a minute.",
+    status: 502,
+  };
 }

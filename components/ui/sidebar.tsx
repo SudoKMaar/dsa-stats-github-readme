@@ -173,7 +173,7 @@ export const MobileSidebar = ({
                 className
               )}
               // Following a page link closes the drawer; the theme toggle
-              // (href="#") leaves it open.
+              // leaves it open.
               onClick={(e) => {
                 if ((e.target as HTMLElement).closest("a[href^='/']"))
                   setOpen(false);
@@ -210,6 +210,7 @@ export const SidebarLink = ({
   return (
     <Link
       href={link.href}
+      aria-label={link.label}
       className={cn(
         "flex items-center justify-start gap-2 group/sidebar py-2.5 pl-2 md:py-2",
         className
