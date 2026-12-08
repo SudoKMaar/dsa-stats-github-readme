@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy-policy",
   title: "Privacy Policy",
   description:
-    "The DSA Tracker privacy policy: information collection, cookies, data security, third-party services such as Codolio, and policy updates.",
+    "The DSA Stats privacy policy: information collection, cookies, data security, third-party services such as Codolio, and policy updates.",
 });
 
 export default function PrivacyPolicyPage() {
@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
         <div className="lg:col-start-5 lg:col-span-8 xl:col-start-6 xl:col-span-5 text-lg sm:text-xl xl:text-2xl leading-[130%] text-muted-foreground font-medium space-y-7">
           <p className="space-y-4 flex flex-col">
             <span>
-              Welcome to DSA Tracker! We value your privacy and are committed to
+              Welcome to DSA Stats! We value your privacy and are committed to
               protecting your personal information. This Privacy Policy outlines
               how we collect, use, and safeguard your data when you use our web
               app. Please take a moment to review our privacy policy:
@@ -62,7 +62,7 @@ export default function PrivacyPolicyPage() {
             </span>
             <span>
               If you have any questions or concerns, feel free to reach out to
-              our team. Thank you for trusting DSA Tracker!
+              our team. Thank you for trusting DSA Stats!
             </span>
           </p>
           <p className="text-sm">

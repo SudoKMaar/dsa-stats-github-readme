@@ -4,7 +4,7 @@ import { usageSteps } from "@/lib/usage-steps";
 
 const title = "Usage Guide: Add DSA Stats to Your GitHub README";
 const description =
-  "Step-by-step guide to adding the DSA Tracker stats card to your GitHub profile README and refreshing it with a GitHub Actions workflow.";
+  "Step-by-step guide to adding the DSA Stats card to your GitHub profile README and refreshing it with a GitHub Actions workflow.";
 
 export const metadata: Metadata = pageMetadata({
   path: "/usage",

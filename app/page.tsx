@@ -28,7 +28,6 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       name: siteName,
-      alternateName: "DSA Stats",
       url: siteUrl,
     },
     {
@@ -101,14 +100,14 @@ export default function Home() {
         />
       </div>
       <section
-        aria-labelledby="about-dsa-tracker"
+        aria-labelledby="about-dsa-stats"
         className="w-full px-2 mx-auto mt-12 sm:container"
       >
         <h2
-          id="about-dsa-tracker"
+          id="about-dsa-stats"
           className="text-2xl font-semibold tracking-tight sm:text-3xl"
         >
-          About <span className="text-brand">DSA Tracker</span>
+          About <span className="text-brand">DSA Stats</span>
         </h2>
         <div className="grid mt-6 gap-x-12 gap-y-6 md:grid-cols-2">
           {faqs.map(({ question, answer }) => (

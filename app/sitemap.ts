@@ -7,13 +7,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     {
       url: `${process.env.NEXT_PUBLIC_URL}`,
-      lastModified: "2026-12-07",
+      lastModified: "2026-12-08",
       changeFrequency: "daily",
       priority: 1,
     },
     {
       url: `${process.env.NEXT_PUBLIC_URL}/about`,
-      lastModified: "2026-12-07",
+      lastModified: "2026-12-08",
       changeFrequency: "weekly",
       priority: 0.5,
     },
@@ -25,13 +25,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${process.env.NEXT_PUBLIC_URL}/privacy-policy`,
-      lastModified: "2026-12-07",
+      lastModified: "2026-12-08",
       changeFrequency: "weekly",
       priority: 0.5,
     },
     {
       url: `${process.env.NEXT_PUBLIC_URL}/usage`,
-      lastModified: "2026-12-07",
+      lastModified: "2026-12-08",
       changeFrequency: "weekly",
       priority: 0.5,
     },
