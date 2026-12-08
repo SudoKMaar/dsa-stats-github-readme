@@ -126,7 +126,7 @@ export default function DisplayCard() {
     }, 1000);
   };
 
-  const dynamicStatsLink = `![Dynamic Stats](https://github.com/githubusername/githubusername/blob/dsaStats/dsa-stats.svg)`;
+  const dynamicStatsLink = `![Dynamic Stats](https://raw.githubusercontent.com/githubusername/githubusername/dsaStats/dsa-stats.svg)`;
   const onCopyDynamicStatsLink = () => {
     navigator.clipboard.writeText(dynamicStatsLink);
     setCopied1(true);
@@ -152,7 +152,7 @@ export default function DisplayCard() {
     }, 1000);
   };
 
-  const urlStatsLink = `<img align="center" alt="DSA Stats" width="22px" src="https://github.com/githubusername/githubusername/blob/dsaStats/dsa-stats.svg" />`;
+  const urlStatsLink = `<img align="center" alt="DSA Stats" width="47%" src="https://raw.githubusercontent.com/githubusername/githubusername/dsaStats/dsa-stats.svg" />`;
   const onCopyURLStatsLink = () => {
     navigator.clipboard.writeText(urlStatsLink);
     setCopied3(true);
