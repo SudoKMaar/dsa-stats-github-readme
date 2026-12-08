@@ -47,11 +47,11 @@ export const usageSteps = {
     text: "You can choose between two versions of the DSA Stats card: a fixed size version and a variable width version. Here's the code for each:",
     fixed: {
       name: "Fixed Size Version",
-      text: "![Dynamic Stats](https://github.com/githubusername/githubusername/blob/dsaStats/dsa-stats.svg)",
+      text: "![Dynamic Stats](https://raw.githubusercontent.com/githubusername/githubusername/dsaStats/dsa-stats.svg)",
     },
     variable: {
       name: "Variable Width Version",
-      text: `<img align="center" alt="DSA Stats" width="22px" src="https://github.com/githubusername/githubusername/blob/dsaStats/dsa-stats.svg" />[<img src="https://github.com/githubusername/githubusername/blob/dsaStats/dsa-stats.svg" width="47%">](https://dsastats.vercel.app)`,
+      text: `[<img alt="DSA Stats" src="https://raw.githubusercontent.com/githubusername/githubusername/dsaStats/dsa-stats.svg" width="47%">](https://dsastats.vercel.app)`,
     },
   },
 };
