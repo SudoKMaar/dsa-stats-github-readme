@@ -6,7 +6,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
   title: "Contact",
   description:
-    "Send a question, a bug report or feedback about DSA Tracker to its maintainer through the contact form.",
+    "Send a question, a bug report or feedback about DSA Stats to its maintainer through the contact form.",
 });
 
 export default function ContactPage() {

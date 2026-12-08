@@ -9,13 +9,13 @@ export default function Footer() {
           <div className="flex items-center mb-4 md:mb-0">
             <Image
               src="/logo.png"
-              alt="DSA Tracker Readme Github Logo"
+              alt="DSA Stats Readme Github Logo"
               width={40}
               height={40}
               className="mr-2"
             />
             <span className="text-xl font-semibold text-brand">
-              DSA Tracker
+              DSA Stats
             </span>
           </div>
 

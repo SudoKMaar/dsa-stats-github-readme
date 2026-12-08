@@ -36,7 +36,7 @@ export const UsageTimeline = ({ data }: { data: TimelineEntry[] }) => {
     <div className="w-full lg:px-10" ref={containerRef}>
       <div className="max-w-7xl mx-auto py-4 px-4 md:px-8 lg:px-10">
         <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4 text-black dark:text-white max-w-5xl">
-          <span className="text-brand">DSA Tracker </span> Usage Guide
+          <span className="text-brand">DSA Stats </span> Usage Guide
         </h1>
         <p className="text-neutral-700 dark:text-neutral-300 text-sm md:text-base max-w-4xl">
           A Step-by-Step Guide to Showcasing Your DSA Skills and Setting Up

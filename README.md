@@ -1,96 +1,110 @@
 # DSA Stats
 
-**DSA Stats** is a web application designed to showcase your Data Structures and Algorithms (DSA) skills directly on your GitHub profile README. Whether you're a competitive programmer, a coding enthusiast, or someone looking to highlight their problem-solving prowess, DSA Stats provides a visually appealing and interactive way to display your achievements and progress.
+DSA Stats makes a stats card for your GitHub profile README from your public [Codolio](https://codolio.com) profile. The card is an SVG image with three numbers: questions solved, contests participated and awards.
 
-Project Link: [DSAStats.vercel.app](https://dsastats.vercel.app/)
+Site: [dsastats.vercel.app](https://dsastats.vercel.app)
 
-## Features
+![DSA Stats card](https://raw.githubusercontent.com/SudoKMaar/SudoKMaar/dsaStats/dsa-stats.svg)
 
-- **Comprehensive Skill Display**: Showcase your DSA skills across multiple platforms including LeetCode, Codeforces, InterviewBit, HackerRank, GeeksforGeeks, and CodeChef.
-- **Awards and Achievements**: Highlight the awards and recognitions you’ve earned through various contests and challenges.
-- **Contest Participation**: Display the contests you’ve participated in, along with your rankings and performance.
-- **Problem-Solving Stats**: Show the number of questions you’ve solved on different platforms, giving a clear picture of your dedication and expertise.
-- **Customizable Themes**: Choose from a variety of predefined themes to match your personal style or customize your own theme through an interactive menu.
-- **Interactive and User-Friendly**: Our intuitive interface makes it easy to set up and update your stats, ensuring your profile always reflects your latest achievements.
+DSA Stats is free, open source and has no sign-up. It is not affiliated with Codolio.
 
-## Getting Started
+## What the card shows
 
-### Prerequisites
+| Number | How it is counted |
+| --- | --- |
+| Total Questions Solved | Added up across every platform you have linked on Codolio, such as LeetCode, GeeksforGeeks, Codeforces, CodeChef, HackerRank, InterviewBit and AtCoder |
+| Total Contests Participated | Contests on LeetCode, CodeChef, Codeforces, GeeksforGeeks, AtCoder, CodeStudio and HackerEarth |
+| Awards | The badges Codolio lists for your linked platforms |
 
-- Node.js 26.x
-- npm or yarn
+The numbers come from the Codolio API. If the API does not answer, the site reads the same numbers off your Codolio profile page instead. An unknown username returns HTTP 404 and no card; if Codolio cannot be reached, the card URL returns HTTP 502.
 
-### Installation
+## Add the card to your README
 
-1. Clone the repository:
+The card URL is:
 
-   ```bash
-   git clone https://github.com/SudoKMaar/dsa-stats-github-readme.git
-   cd dsa-stats
+```text
+https://dsastats.vercel.app/api/codolio/{your codolio username}
+```
+
+You can enter your username on the [home page](https://dsastats.vercel.app), pick a theme and copy the Markdown from there, or follow one of the two options below.
+
+### Option 1: link the card directly
+
+Put this line in your README:
+
+```markdown
+![DSA Stats](https://dsastats.vercel.app/api/codolio/{your codolio username})
+```
+
+The card is built from your current Codolio numbers every time the URL is requested, which takes a few seconds.
+
+### Option 2: refresh a saved copy with GitHub Actions
+
+A workflow fetches the card and saves it as `dsa-stats.svg` on a branch named `dsaStats` in your profile repository, so your README loads a file from GitHub instead of waiting on the site.
+
+1. In your profile repository (`{github username}/{github username}`), create `.github/workflows/dsaStats.yml` with the workflow from the [home page](https://dsastats.vercel.app). The same YAML is in [`lib/github-action-markdown-code.ts`](lib/github-action-markdown-code.ts).
+2. Replace `{your codolio username}` in the workflow with your Codolio username and commit the file to `main`. That commit starts the first run.
+3. After that the workflow runs every day at 00:27 UTC (GitHub can start scheduled runs late), on every push to `main` and whenever you run it by hand from the Actions tab.
+4. Put this line in your README:
+
+   ```markdown
+   ![DSA Stats](https://raw.githubusercontent.com/{github username}/{github username}/dsaStats/dsa-stats.svg)
    ```
 
-2. Install dependencies:
+The [usage guide](https://dsastats.vercel.app/usage) walks through the same steps.
 
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
+## Themes and colors
 
-3. Set up environment variables:
-   Create a `.env` file in the root directory and add your environment variables:
-   ```env
-   NEXT_PUBLIC_URL=your_public_url
-   RESEND_API_KEY=your_resend_api_key
-   EMAIL=your_email
-   ```
+Add `?theme=` to the card URL with one of eight themes: `default`, `dark`, `light`, `blue`, `red`, `pastel`, `neon` or `sunset`. An unknown name falls back to `default`.
 
-### Running the App
+Each of the six card colors can be set on its own: `primary`, `secondary`, `tertiary`, `quaternary`, `quinary` and `text`. A value can be a hex color (write `#` as `%23`), a color name, `rgb()` or `hsl()`. Any other value is ignored and the theme color is used.
 
-1. Start the development server:
+```text
+https://dsastats.vercel.app/api/codolio/{your codolio username}?theme=dark&text=%23ffcc00
+```
 
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
+The color pickers on the home page build this URL for you.
 
-2. Open your browser and navigate to `http://localhost:3000`.
+## Run it locally
 
-## Usage
+You need Node.js 26.x and npm.
 
-### Setting Up GitHub Actions
+```bash
+git clone https://github.com/SudoKMaar/dsa-stats-github-readme.git
+cd dsa-stats-github-readme
+npm install
+cp .env.example .env.local
+```
 
-1. Create or open your GitHub repository.
-2. Access the Actions tab and set up a new workflow.
-3. Configure the workflow file with the provided YAML code.
-4. Save and commit the workflow file.
-5. Verify the workflow and check for updates.
+Fill in `.env.local` (it is ignored by git, so your keys stay out of commits):
 
-### Customizing Your Stats Card
+| Variable | What it is for |
+| --- | --- |
+| `NEXT_PUBLIC_URL` | The address the site runs on, for example `http://localhost:3000`. It is used in card links, canonical URLs and the sitemap. |
+| `RESEND_API_KEY` | A [Resend](https://resend.com) API key, used by the contact form to send email. `npm run build` stops with "Missing API key" when it is empty; any placeholder, such as `re_123`, is enough to build. |
+| `EMAIL` | The address the contact form sends messages to. |
 
-1. Enter your Codolio username in the input area to generate an SVG file.
-2. Customize your SVG according to your taste and share it with others using your own link.
+Then start the development server and open `http://localhost:3000`:
+
+```bash
+npm run dev
+```
+
+`npm run lint` and `npm run build` should both pass before you open a pull request.
 
 ## Contributing
 
-Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make to DSA Stats are **greatly appreciated**.
-
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## License
-
-Distributed under the GNU GENERAL PUBLIC LICENSE v3.0 License. See `LICENSE` for more information.
+Bug reports and pull requests are welcome. For anything bigger than a fix, please open an issue first so the change can be agreed on before you write it.
 
 ## Acknowledgements
 
-- Thank you to Pranjal Pratap Singh for inspiring this project.
-- Thank you to Codolio for providing a platform that aggregates these stats into a single, public-friendly format.
+- Pranjal Pratap Singh, whose project inspired this one.
+- Codolio, for putting the stats from each coding platform in one public profile.
+
+## License
+
+GPL-3.0. See [LICENSE](LICENSE).
 
 ## Contact
 
-Abhishek Kumar - [LinkedIn](https://www.linkedin.com/in/AbhishekKMaar) - [Website](https://KMaar.vercel.app)
+Abhishek Kumar: [LinkedIn](https://www.linkedin.com/in/AbhishekKMaar), [website](https://KMaar.vercel.app) or the [contact form](https://dsastats.vercel.app/contact).

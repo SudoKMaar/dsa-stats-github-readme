@@ -19,7 +19,7 @@ export const ContactSubmissionEmail: React.FC<
   >
     <h1 style={{ color: "#F06A0A" }}>Hello, {name}!</h1>
     <p>
-      Thank you for reaching out to DSA Tracker. We have received your message
+      Thank you for reaching out to DSA Stats. We have received your message
       and will get back to you as soon as possible. Here are the details of your
       submission:
     </p>
@@ -41,7 +41,7 @@ export const ContactSubmissionEmail: React.FC<
     <p>
       Best regards,
       <br />
-      The DSA Tracker Team
+      The DSA Stats Team
     </p>
   </div>
 );

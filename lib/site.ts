@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-export const siteName = "DSA Tracker";
+export const siteName = "DSA Stats";
 export const siteTitle =
-  "DSA Tracker: Codolio Coding Stats Card for GitHub README";
+  "DSA Stats: Codolio Coding Stats Card for GitHub README";
 export const siteDescription =
   "Track your DSA and problem-solving progress on your GitHub README: a free, open-source stats card with questions solved, contests and awards from Codolio.";
 export const repoUrl = "https://github.com/SudoKMaar/dsa-stats-github-readme";
@@ -13,14 +13,14 @@ export const siteUrl = (process.env.NEXT_PUBLIC_URL ?? "").replace(/\/+$/, "");
 // three cannot drift apart. Every answer has to stay true to the code.
 export const faqs = [
   {
-    question: "What is DSA Tracker?",
+    question: "What is DSA Stats?",
     answer:
-      "DSA Tracker is a free, open-source tool that turns a public Codolio profile into a stats card (an SVG image) for your GitHub profile README. The card shows three numbers: total questions solved, total contests participated and awards.",
+      "DSA Stats is a free, open-source tool that turns a public Codolio profile into a stats card (an SVG image) for your GitHub profile README. The card shows three numbers: total questions solved, total contests participated and awards.",
   },
   {
     question: "Which coding platforms does it cover?",
     answer:
-      "The numbers come from your Codolio profile. Questions solved and awards are added up across every platform you have linked on Codolio, such as LeetCode, GeeksforGeeks, Codeforces, CodeChef, HackerRank and AtCoder. Contests are counted from LeetCode, CodeChef, Codeforces, GeeksforGeeks, AtCoder, CodeStudio and HackerEarth.",
+      "The numbers come from your Codolio profile. Questions solved and awards are added up across every platform you have linked on Codolio, such as LeetCode, GeeksforGeeks, Codeforces, CodeChef, HackerRank, InterviewBit and AtCoder. Contests are counted from LeetCode, CodeChef, Codeforces, GeeksforGeeks, AtCoder, CodeStudio and HackerEarth.",
   },
   {
     question: "How do I add the card to my GitHub README?",
@@ -33,14 +33,14 @@ export const faqs = [
       "With the GitHub Actions workflow, the card is fetched again on a daily schedule (00:27 UTC, though GitHub can start scheduled runs late), on every push to the main branch, and whenever you run the workflow by hand.",
   },
   {
-    question: "Is DSA Tracker free?",
+    question: "Is DSA Stats free?",
     answer:
-      "Yes. DSA Tracker is free to use and open source under the GPL-3.0 license.",
+      "Yes. DSA Stats is free to use and open source under the GPL-3.0 license.",
   },
   {
     question: "Do I need an account or login?",
     answer:
-      "No. DSA Tracker has no sign-up or login. You only need the username of a Codolio profile that is set to public.",
+      "No. DSA Stats has no sign-up or login. You only need the username of a Codolio profile that is set to public.",
   },
   {
     question: "Can I change how the card looks?",
